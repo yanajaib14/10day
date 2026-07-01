@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
-import { Manrope, Playfair_Display } from "next/font/google";
+import { Barlow, Manrope, Playfair_Display } from "next/font/google";
 import "./globals.css";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
 
 const manrope = Manrope({
   variable: "--font-manrope",
@@ -9,6 +11,16 @@ const manrope = Manrope({
   display: "swap",
 });
 
+const barlow = Barlow({
+  variable: "--font-barlow",
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  display: "swap",
+});
+
+// TODO(typography sweep): Playfair Display is still referenced inline by
+// pages not yet migrated to the Barlow display face. Remove once the full
+// sweep across inner pages is complete.
 const playfair = Playfair_Display({
   variable: "--font-playfair",
   subsets: ["latin"],
@@ -29,8 +41,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${manrope.variable} ${playfair.variable} h-full`}>
-      <body className="min-h-full antialiased bg-sage text-ink">{children}</body>
+    <html lang="en" className={`${manrope.variable} ${barlow.variable} ${playfair.variable} h-full`}>
+      <body className="min-h-full antialiased bg-[#F7FAF5] text-[#111111]">
+        <Navbar />
+        {children}
+        <Footer />
+      </body>
     </html>
   );
 }
